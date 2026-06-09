@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: kkutu
+
+  # 7주차 Virtual Thread (JDK 21+) — 대기 많은 게임 동시성에 적합
+  threads:
+    virtual:
+      enabled: true
+
+  # 유일한 저장소: Redis (설계 문서 기준, MySQL/JPA 없음)
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+server:
+  port: 8080
+
+# 게임 도메인 설정 (gap #6 방 설정값 확정 시 보완)
+kkutu:
+  game:
+    turn-time-seconds: 10      # 턴 제한시간 (확정)
+    word-cache-ttl-hours: 24   # 단어 검증 캐시 TTL
+    chat-history-size: 100     # 채팅 보관 개수

@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: kkutu-test
+
+  # 테스트는 Redis 단독 (JPA/H2 제거됨). @SpringBootTest 시 외부 의존성은 @MockBean으로 대체.
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+kkutu:
+  game:
+    turn-time-seconds: 10
+    word-cache-ttl-hours: 24
+    chat-history-size: 100
